@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>趣味点击测试</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background-color: #f0f0f0;
+            font-family: Arial, sans-serif;
+        }
+        #hint {
+            font-size: 24px;
+            color: #333;
+            margin-bottom: 30px;
+        }
+        #agreeBtn {
+            padding: 15px 40px;
+            font-size: 20px;
+            background-color: #ff4500;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            position: absolute;
+            /* 按钮位置随机变化 */
+        }
+        #countdown {
+            display: none; /* 直接隐藏倒计时 */
+        }
+    </style>
+</head>
+<body>
+    <div id="hint">点击按钮完成测试！</div>
+    <button id="agreeBtn">点击测试</button>
+    <div id="countdown">3秒后自动跳转...</div>
+
+    <script>
+        const agreeBtn = document.getElementById('agreeBtn');
+        const hint = document.getElementById('hint');
+        // 替换为腾讯火影忍者手游官网，隐藏名称
+        const targetUrl = 'https://hyrz.qq.com/';
+
+        // 随机按钮位置
+        function randomBtnPos() {
+            const maxX = window.innerWidth - 150;
+            const maxY = window.innerHeight - 60;
+            const randomX = Math.floor(Math.random() * maxX);
+            const randomY = Math.floor(Math.random() * maxY);
+            agreeBtn.style.left = `${randomX}px`;
+            agreeBtn.style.top = `${randomY}px`;
+        }
+
+        // 前几次点击随机换位置，最后一次点击立即跳转
+        let clickCount = 0;
+        agreeBtn.addEventListener('click', function(e) {
+            e.preventDefault();
+            clickCount++;
+            if (clickCount < 5) { // 前4次点击换位置
+                randomBtnPos();
+                hint.textContent = `测试中...(${clickCount}/4)`;
+            } else { // 第5次点击立即跳转官网
+                window.location.href = targetUrl;
+            }
+        });
+
+        // 初始化+窗口变化时重置按钮位置
+        window.onload = randomBtnPos;
+        window.onresize = randomBtnPos;
+    </script>
+</body>
+</html>
